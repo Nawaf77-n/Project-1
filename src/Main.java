@@ -65,6 +65,12 @@ public class Main {
                 game[row][col] = player_input;
                 moves++;
 
+
+                if (checkWinner(game, player_input)) {
+                    System.out.println("You won!");
+                    break;
+                }
+
                 if (moves == 9) {
                     break;
                 }
@@ -86,6 +92,11 @@ public class Main {
 
                 System.out.println("Computer chose: " + computer_position);
 
+                if (checkWinner(game, player_input)) {
+                    System.out.println("You won!");
+                    break;
+                }
+
             } else {
                 System.out.println("invalid or occupied position. try again.");
             }
@@ -99,5 +110,42 @@ public class Main {
             System.out.println(" " + game[2][0] + " | " + game[2][1] + " | " + game[2][2]);
         }
 
+    }
+
+    public static boolean checkWinner(char[][] game, char symbol) {
+
+        for (int i = 0; i < 3; i++) {
+            if (game[i][0] == symbol &&
+                    game[i][1] == symbol &&
+                    game[i][2] == symbol) {
+
+                return true;
+            }
+        }
+
+        for (int i = 0; i < 3; i++) {
+            if (game[0][i] == symbol &&
+                    game[1][i] == symbol &&
+                    game[2][i] == symbol) {
+
+                return true;
+            }
+        }
+
+        if (game[0][0] == symbol &&
+                game[1][1] == symbol &&
+                game[2][2] == symbol) {
+
+            return true;
+        }
+
+        if (game[0][2] == symbol &&
+                game[1][1] == symbol &&
+                game[2][0] == symbol) {
+
+            return true;
+        }
+
+        return false;
     }
 }
